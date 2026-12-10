@@ -14,6 +14,8 @@
   import nina from '$lib/assets/team/nina.png?format=webp;png&w=500&enhanced'
   import luca from '$lib/assets/team/luca.png?format=webp;png&w=500&enhanced'
   import bucky from '$lib/assets/team/bucky.png?format=webp;png&w=500&enhanced'
+  import elia from '$lib/assets/team/elia.jpg?format=webp;png&w=500&enhanced'
+  import ninaG from '$lib/assets/team/ninag.jpg?format=webp;png&w=500&enhanced'
 
   import EnhancedImage from '$lib/index/EnhancedImage.svelte'
 
@@ -136,6 +138,26 @@
       linkedIn: 'https://www.linkedin.com/in/luca-salzani-21351394/',
     },
     {
+      name: 'Elia Borsa',
+      job: 'Software Developer',
+      nerdJob: 'Software Developer',
+      image: elia,
+      special: false,
+      email: 'elia@triarc-labs.com',
+      mailto: 'eb@triarc-labs.com',
+      linkedIn: 'https://www.linkedin.com/in/elia-borsa-9b59912/',
+    },
+    {
+      name: 'Nina Grässli',
+      job: 'Software Developer',
+      nerdJob: 'Software Developer',
+      image: ninaG,
+      special: false,
+      email: 'ninag@triarc-labs.com',
+      mailto: 'ng@triarc-labs.com',
+      linkedIn: 'https://www.linkedin.com/in/ninagraessli/',
+    },
+    {
       name: 'Bucky',
       job: 'Emotional Support Dog',
       nerdJob: 'Emotional Support Dog',
@@ -192,7 +214,9 @@
             </a>
           </h3>
           <p class="text-base leading-7 text-gray-600">{member.job}</p>
-          <a class="underline text-gray-500 decoration-blue-triarc" href="mailto:{member.email}">{member.email}</a>
+          <a class="underline text-gray-500 decoration-blue-triarc" href="mailto:{member.mailto ?? member.email}"
+            >{member.email}</a
+          >
         </li>
       {/each}
     </ul>
