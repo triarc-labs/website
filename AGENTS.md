@@ -106,6 +106,7 @@ Match existing spacing, `Container.svelte`, and alternating section classes rath
 ## Language and content
 
 - Primary site copy is **German** (Swiss business context). Keep tone and terminology consistent with neighboring pages.
+- Hyphenation uses the browser's German patterns (`hyphens-auto`, page language is `lang="de"`). They split at any syllable, not at the joint of a compound ("Spesenma-nagement"), so large titles hyphenate only where a word is wider than the line: `hyphens-auto sm:hyphens-manual` (`hyphens-auto` with `text-balance` splits words that would fit). Never let a word break without a hyphen; pair `break-words` with `hyphens-auto`, never use `break-all`. To fix one awkward break, put a soft hyphen (`\u00AD`) into the text itself: in the TypeScript content (`Wettbewerbs\u00ADfähigkeit`) or, for Ghost project titles, in the Ghost title. No word lists in code. Check titles at 320px, 375px and 640px.
 - SEO: use **`MetaHead`** with structured page metadata where other pages do.
 
 ## Git workflow

@@ -25,20 +25,26 @@
           <Icon size="medium" color={icon.iconColor} src={icon.iconSource} class="lg:w-11 lg:h-11 category-icon" />
         {/each}
       </div>
-      <!-- Title and lead share the same available width. `max-w-prose` is a ch-based cap that
-           scales with font size, so it made the large title far wider than the small lead; using
-           the column width keeps both consistent across every project. -->
+      <!-- The title uses the full column width. The lead matches the body text below: `max-w-prose` is
+           ch-based and scales with font size, so the cap sits on a `text-base` wrapper (the body's
+           font size) instead of on the larger lead text itself. The wider
+           2xl cap mirrors `.prose-custom` in app.postcss.
+           Automatic hyphenation only below `sm`, where long compounds are wider than the column. From
+           `sm` up every word fits, and `hyphens-auto` would only let `text-balance` split words that fit
+           ("Spesenma-nagement"). Soft hyphens from Ghost still apply at every width. -->
       <div class="flex flex-col w-full">
         <div
-          class="max-w-full hyphens-auto break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
+          class="max-w-full hyphens-auto sm:hyphens-manual break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
         >
           {project.title}
         </div>
-        <div class="max-w-full hyphens-auto break-words text-lg text-white pb-4">
-          {project.description}
+        <div class="text-base max-w-prose 2xl:max-w-[75ch]">
+          <div class="hyphens-auto break-words text-lg text-white pb-4">
+            {project.description}
+          </div>
         </div>
       </div>
-      <!-- Mirrors the icon column (+ gap) on the right so title & lead keep the same distance to
+      <!-- Mirrors the icon column (+ gap) on the right so the title keeps the same distance to
            the screen edge on both sides. Auto-matches if the icon column width changes. -->
       <div class="hidden lg:block lg:w-24 lg:flex-shrink-0" aria-hidden="true"></div>
     </div>
