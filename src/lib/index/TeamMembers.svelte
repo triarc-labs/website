@@ -14,6 +14,8 @@
   import nina from '$lib/assets/team/nina.png?format=webp;png&w=500&enhanced'
   import luca from '$lib/assets/team/luca.png?format=webp;png&w=500&enhanced'
   import bucky from '$lib/assets/team/bucky.png?format=webp;png&w=500&enhanced'
+  import elia from '$lib/assets/team/elia.jpg?format=webp;png&w=500&enhanced'
+  import ninaG from '$lib/assets/team/ninag.jpg?format=webp;png&w=500&enhanced'
 
   import EnhancedImage from '$lib/index/EnhancedImage.svelte'
 
@@ -134,6 +136,24 @@
       special: false,
       email: 'luca@triarc-labs.com',
       linkedIn: 'https://www.linkedin.com/in/luca-salzani-21351394/',
+    },
+    {
+      name: 'Elia Borsa',
+      job: 'Software Developer',
+      nerdJob: 'Software Developer',
+      image: elia,
+      special: false,
+      email: 'elia@triarc-labs.com',
+      linkedIn: 'https://www.linkedin.com/in/elia-borsa-9b59912/',
+    },
+    {
+      name: 'Nina Grässli',
+      job: 'Software Developer',
+      nerdJob: 'Software Developer',
+      image: ninaG,
+      special: false,
+      email: 'nini@triarc-labs.com',
+      linkedIn: 'https://www.linkedin.com/in/ninagraessli/',
     },
     {
       name: 'Bucky',
