@@ -144,7 +144,6 @@
       image: elia,
       special: false,
       email: 'elia@triarc-labs.com',
-      mailto: 'eb@triarc-labs.com',
       linkedIn: 'https://www.linkedin.com/in/elia-borsa-9b59912/',
     },
     {
@@ -153,8 +152,7 @@
       nerdJob: 'Software Developer',
       image: ninaG,
       special: false,
-      email: 'ninag@triarc-labs.com',
-      mailto: 'ng@triarc-labs.com',
+      email: 'nini@triarc-labs.com',
       linkedIn: 'https://www.linkedin.com/in/ninagraessli/',
     },
     {
@@ -214,9 +212,7 @@
             </a>
           </h3>
           <p class="text-base leading-7 text-gray-600">{member.job}</p>
-          <a class="underline text-gray-500 decoration-blue-triarc" href="mailto:{member.mailto ?? member.email}"
-            >{member.email}</a
-          >
+          <a class="underline text-gray-500 decoration-blue-triarc" href="mailto:{member.email}">{member.email}</a>
         </li>
       {/each}
     </ul>
