@@ -106,7 +106,7 @@ Match existing spacing, `Container.svelte`, and alternating section classes rath
 ## Language and content
 
 - Primary site copy is **German** (Swiss business context). Keep tone and terminology consistent with neighboring pages.
-- Always leave hyphenation to the browser's German dictionary (`hyphens-auto`, page language is `lang="de"`) and never let a word break mid-word without a hyphen: pair `break-words` with `hyphens-auto`, never use `break-all`. Add a soft hyphen (`\u00AD`) only as an exception, when the browser breaks a word wrongly (per Duden) or awkwardly in a large title, e.g. `Spesen\u00ADmanagement` in `TriarcProject.svelte`. Check titles at 320px and 375px.
+- Always leave hyphenation to the browser's German dictionary (`hyphens-auto`, page language is `lang="de"`) and never let a word break mid-word without a hyphen: pair `break-words` with `hyphens-auto`, never use `break-all`. Add a soft hyphen (`\u00AD`) only as an exception, when the browser breaks a word wrongly (per Duden) or awkwardly in a large title, e.g. `Spesen\u00ADmanagement`; for Ghost project titles extend `hyphenateTitle` in `ghost-helpers.ts`. Check titles at 320px and 375px.
 - SEO: use **`MetaHead`** with structured page metadata where other pages do.
 
 ## Git workflow

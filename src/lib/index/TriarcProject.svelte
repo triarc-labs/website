@@ -4,16 +4,16 @@
   import Icon from '$lib/components/Icon.svelte'
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte'
   import type { TriarcProjectDetailContent } from '$lib/components/TypeDefinitions'
+  import { hyphenateTitle } from '$lib/util/ghost-helpers'
 
   export let project: TriarcProjectDetailContent
   /** Canonical breadcrumb trail; emits the page's BreadcrumbList JSON-LD. */
   export let breadcrumbs: { name: string; href: string }[] | undefined = undefined
 
-  // Automatic hyphenation splits compounds at any syllable ("Spesenma-nagement"). Titles with such a
-  // compound get a soft hyphen at the word joint ("Spesen-management") and `hyphens-manual`, because
-  // browsers would otherwise still consider the automatic break points. Below 320px "management" no
-  // longer fits on one line, so automatic hyphenation takes over there instead of a hard break.
-  $: hyphenatedTitle = project.title.replace(/(\p{Ll})(management)/gu, '$1\u00AD$2')
+  $: hyphenatedTitle = hyphenateTitle(project.title)
+  // With `hyphens-auto`, browsers still consider "Spesenma-nagement" despite the soft hyphen, so these
+  // titles use `hyphens-manual`. Below 320px "management" no longer fits on one line, so automatic
+  // hyphenation takes over there instead of a hard break.
   $: titleHyphens = hyphenatedTitle.includes('\u00AD') ? 'hyphens-auto min-[320px]:hyphens-manual' : 'hyphens-auto'
 </script>
 

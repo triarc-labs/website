@@ -2,6 +2,7 @@
   import { Arrow } from '$lib/content/icons'
   import Icon from '$lib/components/Icon.svelte'
   import type { TriarcColor, TriarcProjectContent } from '$lib/components/TypeDefinitions'
+  import { hyphenateTitle } from '$lib/util/ghost-helpers'
 
   export let card: TriarcProjectContent
   export let buttonColor: TriarcColor
@@ -11,6 +12,10 @@
     blue: 'bg-blue-triarc',
     red: 'bg-red-triarc',
   }
+
+  // Titles with a soft hyphen break only there, not at the browser's automatic break points.
+  $: title = hyphenateTitle(card.content.title)
+  $: titleHyphens = title.includes('\u00AD') ? 'hyphens-manual' : 'hyphens-auto'
 </script>
 
 <!-- ToDo Try to do it with just CSS without a duplication. Svelte Store for mobile check has refresh/load stutters/transforms that look ugly -->
@@ -32,8 +37,8 @@
     <div class="text-lg w-full max-w-full mb-2">
       {card.content.prefix}
     </div>
-    <div class="text-xl md:text-3xl font-bold w-full max-w-full mb-2 whitespace-pre-line">
-      {card.content.title}
+    <div class="text-xl md:text-3xl font-bold w-full max-w-full mb-2 whitespace-pre-line {titleHyphens}">
+      {title}
     </div>
     <div lang="de" class="text-base max-w-prose whitespace-normal hyphens-auto mb-4">
       {card.content.description}
