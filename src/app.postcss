@@ -27,6 +27,20 @@ body {
   }
 }
 
+/* Hyphenate only words that do not fit on a line of their own, instead of filling up every line
+   (Chromium 119+). Documented for Japanese only, but it has this effect on German text too. */
+.hyphens-auto {
+  word-break: auto-phrase;
+}
+
+/* Closest fallback (Safari 27.3+, Firefox 137+): hyphenate only words of 12 or more letters and keep
+   at least 4 letters on each line. Older browsers ignore it and hyphenate as usual. */
+@supports not (word-break: auto-phrase) {
+  .hyphens-auto {
+    hyphenate-limit-chars: 12 4 4;
+  }
+}
+
 .plyr {
   --plyr-color-main: #c8102e;
   --plyr-video-control-background-hover: #c8102e;
