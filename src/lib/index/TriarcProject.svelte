@@ -8,6 +8,13 @@
   export let project: TriarcProjectDetailContent
   /** Canonical breadcrumb trail; emits the page's BreadcrumbList JSON-LD. */
   export let breadcrumbs: { name: string; href: string }[] | undefined = undefined
+
+  // Automatic hyphenation splits compounds at any syllable ("Spesenma-nagement"). Titles with such a
+  // compound get a soft hyphen at the word joint ("Spesen-management") and `hyphens-manual`, because
+  // browsers would otherwise still consider the automatic break points. Below 320px "management" no
+  // longer fits on one line, so automatic hyphenation takes over there instead of a hard break.
+  $: hyphenatedTitle = project.title.replace(/(\p{Ll})(management)/gu, '$1\u00AD$2')
+  $: titleHyphens = hyphenatedTitle.includes('\u00AD') ? 'hyphens-auto min-[320px]:hyphens-manual' : 'hyphens-auto'
 </script>
 
 <div class="relative h-full {`gradient-${project.gradient}`} ">
@@ -25,20 +32,23 @@
           <Icon size="medium" color={icon.iconColor} src={icon.iconSource} class="lg:w-11 lg:h-11 category-icon" />
         {/each}
       </div>
-      <!-- Title and lead share the same available width. `max-w-prose` is a ch-based cap that
-           scales with font size, so it made the large title far wider than the small lead; using
-           the column width keeps both consistent across every project. -->
+      <!-- The title uses the full column width. The lead matches the body text below: `max-w-prose` is
+           ch-based and scales with font size, so the cap sits on a `text-base` wrapper (the body's
+           font size) instead of on the larger lead text itself. The wider
+           2xl cap mirrors `.prose-custom` in app.postcss. -->
       <div class="flex flex-col w-full">
         <div
-          class="max-w-full hyphens-auto break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
+          class="max-w-full {titleHyphens} break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
         >
-          {project.title}
+          {hyphenatedTitle}
         </div>
-        <div class="max-w-full hyphens-auto break-words text-lg text-white pb-4">
-          {project.description}
+        <div class="text-base max-w-prose 2xl:max-w-[75ch]">
+          <div class="hyphens-auto break-words text-lg text-white pb-4">
+            {project.description}
+          </div>
         </div>
       </div>
-      <!-- Mirrors the icon column (+ gap) on the right so title & lead keep the same distance to
+      <!-- Mirrors the icon column (+ gap) on the right so the title keeps the same distance to
            the screen edge on both sides. Auto-matches if the icon column width changes. -->
       <div class="hidden lg:block lg:w-24 lg:flex-shrink-0" aria-hidden="true"></div>
     </div>

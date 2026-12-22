@@ -19,6 +19,14 @@ body {
   }
 }
 
+/* On wide screens the body text runs wider than the default 65ch. Keep in sync with
+   the lead text in TriarcProject.svelte (2xl:max-w-[75ch]). */
+@media (min-width: 1536px) {
+  .prose-custom :is(p, ul, ol) {
+    max-width: 75ch;
+  }
+}
+
 .plyr {
   --plyr-color-main: #c8102e;
   --plyr-video-control-background-hover: #c8102e;
