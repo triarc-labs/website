@@ -259,9 +259,3 @@ export async function fetchGhostProjects(fetch: LoadEvent['fetch']): Promise<Ref
     return []
   }
 }
-
-// Soft hyphens at the word joint for compounds the browser's dictionary breaks wrongly or awkwardly
-// ("Orthopädiet-echnik", "Spesenma-nagement"). Only for visible titles, not for metadata.
-export function hyphenateTitle(title: string): string {
-  return title.replace(/(\p{Ll})(management)/gu, '$1\u00AD$2').replace(/(orthopädie)(technik)/giu, '$1\u00AD$2')
-}

@@ -4,17 +4,10 @@
   import Icon from '$lib/components/Icon.svelte'
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte'
   import type { TriarcProjectDetailContent } from '$lib/components/TypeDefinitions'
-  import { hyphenateTitle } from '$lib/util/ghost-helpers'
 
   export let project: TriarcProjectDetailContent
   /** Canonical breadcrumb trail; emits the page's BreadcrumbList JSON-LD. */
   export let breadcrumbs: { name: string; href: string }[] | undefined = undefined
-
-  $: hyphenatedTitle = hyphenateTitle(project.title)
-  // With `hyphens-auto`, browsers still consider "Spesenma-nagement" despite the soft hyphen, so these
-  // titles use `hyphens-manual`. Below 320px "management" no longer fits on one line, so automatic
-  // hyphenation takes over there instead of a hard break.
-  $: titleHyphens = hyphenatedTitle.includes('\u00AD') ? 'hyphens-auto min-[320px]:hyphens-manual' : 'hyphens-auto'
 </script>
 
 <div class="relative h-full {`gradient-${project.gradient}`} ">
@@ -35,12 +28,15 @@
       <!-- The title uses the full column width. The lead matches the body text below: `max-w-prose` is
            ch-based and scales with font size, so the cap sits on a `text-base` wrapper (the body's
            font size) instead of on the larger lead text itself. The wider
-           2xl cap mirrors `.prose-custom` in app.postcss. -->
+           2xl cap mirrors `.prose-custom` in app.postcss.
+           Automatic hyphenation only below `sm`, where long compounds are wider than the column. From
+           `sm` up every word fits, and `hyphens-auto` would only let `text-balance` split words that fit
+           ("Spesenma-nagement"). Soft hyphens from Ghost still apply at every width. -->
       <div class="flex flex-col w-full">
         <div
-          class="max-w-full {titleHyphens} break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
+          class="max-w-full hyphens-auto sm:hyphens-manual break-words text-4xl leading-tight md:text-5xl md:leading-tight text-white font-bold text-balance pb-4"
         >
-          {hyphenatedTitle}
+          {project.title}
         </div>
         <div class="text-base max-w-prose 2xl:max-w-[75ch]">
           <div class="hyphens-auto break-words text-lg text-white pb-4">

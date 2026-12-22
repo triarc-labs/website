@@ -7,9 +7,13 @@
 
   export let data: PageData
 
+  // Editors may put soft hyphens into a Ghost title to control where it breaks. Keep them out of
+  // metadata and breadcrumbs.
+  $: plainTitle = data.project.title.replace(/\u00AD/g, '')
+
   $: metadata = {
-    title: `${data.project.title} – Projekt – triarc laboratories`,
-    metaTitle: `${data.project.title} | Projekt | triarc labs`,
+    title: `${plainTitle} – Projekt – triarc laboratories`,
+    metaTitle: `${plainTitle} | Projekt | triarc labs`,
     description: data.project.description,
   } satisfies TriarcPageMetadata
 </script>
@@ -21,6 +25,6 @@
   breadcrumbs={[
     { name: 'Home', href: '/' },
     ...(data.pillar ? [data.pillar] : []),
-    { name: data.project.title, href: `/projects/${$page.params.slug}` },
+    { name: plainTitle, href: `/projects/${$page.params.slug}` },
   ]}
 ></TriarcProject>
